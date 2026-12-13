@@ -1,53 +1,51 @@
-# Global Natural Disaster Analysis
+# Global Plant Specimen Analysis
 
 ## Project Overview
-
-This project is developed for the **Data Collection and Preparation** course at Kazakh-British Technical University (KBTU).
-
-The main goal is to collect, clean, validate, and analyze global natural disaster data using the NASA EONET API.
-
-## Project Objectives
-
-- Collect real-world natural disaster data.
-- Clean and preprocess raw data.
-- Handle missing values and duplicate records.
-- Validate data quality.
-- Perform exploratory data analysis (EDA).
-- Visualize natural disaster patterns and trends.
+Describe the project, its purpose and the Smithsonian
+Botany Collections website.
 
 ## Data Source
-
-- **Source:** NASA Earth Observatory Natural Event Tracker (EONET)
-- **Website:** https://eonet.gsfc.nasa.gov/
-- **API:** https://eonet.gsfc.nasa.gov/api/v3/events
-- **Data format:** JSON
+- Website: Smithsonian Botany Collections
+- URL: https://collections.nmnh.si.edu/search/botany/
+- Target dataset: 500–1,000 records
 
 ## Technologies
-
 - Python
+- Selenium
 - Pandas
-- NumPy
-- Requests
-- Pandera
-- Matplotlib
-- Seaborn
+- SQLite3
+- Apache Airflow
 - Git & GitHub
 
-## Team Members
+## Data Pipeline
+Web Scraping → Data Cleaning → SQLite Database
 
-| Name | Role |
-|---|---|
-| Shingiskhan Usmanov | TBD |
-| Aizhan Mukhametzhan | TBD |
-| Aynara Askhatova | TBD |
-| Alimzhan Amangeldi | TBD |
+## Project Structure
+Add the folder structure after implementation.
+
+## Team Members
+- Shingiskhan Usmanov
+- Aizhan Mukhametzhan
+- Aynara Askhatova
+- Alimzhan Amangeldi
+
+## Installation
+Add installation instructions.
+
+## How to Run
+- Web scraping
+- Data cleaning
+- Database loading
+- Apache Airflow
+
+## Expected Output
+Describe the cleaned dataset and SQLite database.
 
 ## Project Status
-
-🚧 Under Development
+Under Development
 
 ## University
-
 Kazakh-British Technical University (KBTU)
 
-**Course:** Data Collection and Preparation
+## Course
+Data Collection and Preparation
