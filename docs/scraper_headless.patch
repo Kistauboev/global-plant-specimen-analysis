@@ -1,0 +1,38 @@
+diff --git a/src/scraper.py b/src/scraper.py
+index e52bf5a..813490f 100644
+--- a/src/scraper.py
++++ b/src/scraper.py
+@@ -1,4 +1,6 @@
++import os
+ import re
++import sys
+ import pandas as pd
+ from pathlib import Path
+ from selenium import webdriver
+@@ -18,8 +20,15 @@ pattern = (
+     r"US Catalog No\.:\s*(\d+)\s*Barcode:\s*(\d+)"
+ )
+ 
+-driver = webdriver.Chrome()
+-driver.maximize_window()
++options = webdriver.ChromeOptions()
++if os.environ.get("SCRAPER_HEADLESS") == "1":          # set by the Airflow DAG (server without display)
++    options.add_argument("--headless=new")
++    options.add_argument("--no-sandbox")
++    options.add_argument("--disable-dev-shm-usage")
++    options.add_argument("--window-size=1920,1080")
++driver = webdriver.Chrome(options=options)
++if os.environ.get("SCRAPER_HEADLESS") != "1":
++    driver.maximize_window()
+ wait = WebDriverWait(driver, 30)
+ 
+ try:
+@@ -102,6 +111,7 @@ try:
+ 
+ except Exception as e:
+     print(f"Error: {type(e).__name__}: {e}")
++    sys.exit(1)        # non-zero exit code so that Airflow marks the task as failed and retries it
+ 
+ finally:
+     driver.quit()
+\ No newline at end of file
