@@ -79,8 +79,8 @@ enable the DAG `plant_specimen_pipeline` and press Trigger DAG. Details: `docs/a
 
 ## Team Members
 - Shingiskhan Usmanov - web scraping
-- Aizhan Mukhametzhan - data cleaning, database and testing
-- Aynara Askhatova
+- Aizhan Mukhametzhan - data cleaning database and testing
+- Aynara Askhatova - database and testing
 - Alimzhan Amangeldi - Apache Airflow and integration
 
 ## Project Status
